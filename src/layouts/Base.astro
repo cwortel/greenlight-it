@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import { ui, slugs, company, type Slug } from '../content';
+import logo from '../assets/logo-circle.png';
+import '../styles.css';
+
+interface Props { slug?: Slug | ''; title: string; description?: string }
+const { slug = '', title, description } = Astro.props;
+const t = ui;
+const path = `/${slug ? slug + '/' : ''}`;
+const site = Astro.site!.origin;
+const pageTitle = slug === '' ? `Greenlight-IT | ${t.tagline}` : `${title} | Greenlight-IT`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description ?? t.description} />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="canonical" href={site + path} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Greenlight-IT',
+      url: site, email: company.email,
+      address: { '@type': 'PostalAddress', streetAddress: company.street, postalCode: company.postalCode, addressLocality: company.locality, addressCountry: 'NL' },
+    })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header>
+      <div class="top">
+        <a class="brand" href="/">
+          <Image src={logo} alt="" width={56} height={56} densities={[1, 2]} />
+          <span>green<b>light</b> it</span>
+        </a>
+      </div>
+      <nav aria-label="Main">
+        {slugs.map((s) => <a href={`/${s}/`} aria-current={s === slug ? 'page' : undefined}>{t.nav[s]}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <p>© {new Date().getFullYear()} {company.name} · {company.street}, {company.postalCode} {company.locality} · KVK {company.kvk} · <a href={`mailto:${company.email}`}>{company.email}</a></p>
+    </footer>
+  </body>
+</html>

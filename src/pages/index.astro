@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { home, ui, type Slug } from '../content';
+import type { ImageMetadata } from 'astro';
+import logo from '../assets/Greenlight_new_logo7_light.png';
+import feedback from '../assets/feedback-drawing.png';
+import design from '../assets/design-drawing.png';
+import teams from '../assets/teams-drawing.png';
+
+const cardImgs: Partial<Record<Slug, ImageMetadata>> = { feedback, design, teamwork: teams };
+
+const c = home;
+const t = ui;
+---
+<Base slug="" title={c.title}>
+  <div class="page-head">
+    <div>
+      <h1>{c.title}</h1>
+      <p class="lead">{t.tagline}</p>
+    </div>
+    <Image class="page-img" src={logo} alt="Greenlight-IT logo" width={480} loading="eager" />
+  </div>
+  <div class="prose">
+    {c.paras.map((p) => <p>{p}</p>)}
+  </div>
+  <div class="cards">
+    {c.cards.map((card) => (
+      <a class="card" href={`/${card.slug}/`}>
+        <strong>{t.nav[card.slug]}</strong><span>{card.text}</span>
+        {cardImgs[card.slug] && <Image src={cardImgs[card.slug]!} alt="" width={320} />}
+      </a>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,33 @@
+# Apache (mod_headers, mod_rewrite). Remove/adapt if your host uses nginx.
+Options -Indexes
+ServerSignature Off
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# Old WordPress URLs (/about and /contact keep their paths; Apache adds the trailing slash)
+RewriteRule ^home/effective-test-automation/?$ /feedback/ [L,R=301]
+RewriteRule ^home/accelerate-software-design/?$ /design/ [L,R=301]
+RewriteRule ^home/effective-teams/?$ /teamwork/ [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
+# Only Astro's content-hashed files are safe to cache as immutable.
+<If "%{REQUEST_URI} =~ m#^/_astro/#">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</If>
+</IfModule>
+
+# Block the old WordPress attack surface
+RedirectMatch 410 ^/(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php|wp-json)
