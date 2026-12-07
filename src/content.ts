@@ -13,7 +13,7 @@ export const company = {
 };
 
 export type PageImg = 'feedback' | 'design' | 'teams' | 'portrait';
-type Page = { title: string; description: string; tagline?: string; lead?: string; sections: { h?: string; p?: string[]; ul?: string[] }[] };
+type Page = { title: string; description: string; tagline?: string; lead?: string; sections: { h?: string; p?: string[]; ul?: string[]; items?: { title: string; desc: string }[] }[] };
 
 export const ui = {
     nav: { feedback: 'Accelerate Feedback', design: 'Accelerate Design', teamwork: 'Accelerate Teamwork', about: 'About', contact: 'Contact' },
@@ -21,13 +21,6 @@ export const ui = {
     tagline: 'Software Quality Engineering',
     description: 'Greenlight-IT helps organisations move from traditional testing to Software Quality Engineering through consultancy, coaching, training and audits.',
     getInTouch: 'Get in touch',
-    form: {
-      intro: 'Please fill out the form and we will get back to you as soon as possible:',
-      name: 'Name', email: 'Email', phone: 'Telephone number', subject: 'Subject', message: 'Message',
-      required: '(required)', send: 'Send', sending: 'Sending…',
-      ok: 'Your message was sent successfully. Thanks.',
-      fail: 'Failed to send your message. Please try again later or email us directly.',
-    },
     contactLabels: { founder: 'Founder and Principal Consultant', kvk: 'KVK' },
 } as const;
 
@@ -127,19 +120,19 @@ export const pages: Record<Exclude<Slug, 'contact'>, Page & { img?: PageImg }> =
           'Professional Scrum Product Owner (PSPO), Certified Scrum Master (CSM)',
           'Community & industry contributions: Founder, Federation of Agile Testers (FAT-NL); co-developer of the Agile Testing Masterclass with Janet Gregory; trainer for the Agile Testing Fellowship; international conference speaker',
         ] },
-        { h: 'Experience', ul: [
-          'Coöperatie DELA, Quality Consultant/DevOps Engineer (2023–present): test automation engineer and quality lead for the MS Dynamics Relationship Management team. Rebuilt an unreliable test suite into a pipeline-based one, cutting full regression time from 10 hours to 15 minutes, and introduced a DevOps mindset and a unified QA process.',
-          'Greenlight-IT, Owner and Principal Consultant (2014–present): independent consultant combining Agile/DevOps coaching and training with hands-on work for clients across many sectors.',
-          "LeasePlan, QA Manager & Strategy Advisor (2021–2023): defined the QA strategy for the global NGDA programme covering 30+ entities, and rolled out QA practices across 40 teams working in .NET/Java, SAP, Salesforce and other stacks.",
-          'Belastingdienst, Senior Quality and Agile Coach (2020–2021): helped the Surcharges (Toeslagen) department improve delivery quality and throughput through cross-discipline collaboration, sharper specifications and DevOps awareness.',
-          'Transavia, Senior Agile Coach (2019–2020): supported the shift to a business-oriented IT organisation focused on end-to-end value delivery, coached three DevOps teams and mentored internal Agile Coaches.',
-          'Rabobank, Agile/DevOps Coach (2017–2019): coached cross-disciplinary teams in the Mortgages department and the Service & Management tribe, guiding the move to multidisciplinary business-IT teams.',
-          'TMG Media Group, QA Specialist (2017): improved QA processes and testing standards for the Telegraaf 2.0 website.',
-          "ING Nederland, QA/Agile Coach & Trainer (2015–2017): helped build ING's company-wide Reliability Programme, with testing policy, training and e-learning for about 400 DevOps teams.",
-          'VNU Media, Agile Testing Consultant (2014–2015): introduced test and requirements processes in a continuous-deployment environment.',
-          'ING Nederland, Agile Test Consultant (2012–2014) and Rabobank Private Banking, Agile Testing and Test Automation Consultant (2011–2012).',
-          "Xebia, Senior Test Consultant (2007–2014): shaped Xebia's company-wide Agile test strategy and delivered test leadership, training and automation for clients including ING Private Banking, Rabobank, ProRail, NS and Vergelijk.nl, and helped establish Xebia's Test Automation business unit.",
-          'Earlier: Atos Origin (2005–2007), ACI Worldwide (2000–2004) and Chipper (1997–2000), in test consultancy, software engineering and testing.',
+        { h: 'Experience', p: ['See <a href="https://nl.linkedin.com/in/cirilowortel/">LinkedIn</a> for most current experience.'], items: [
+          { title: 'Coöperatie DELA, Quality Consultant/DevOps Engineer', desc: '2023–2026: test automation engineer and quality lead for the MS Dynamics Relationship Management team. Rebuilt an unreliable test suite into a pipeline-based one, cutting full regression time from 10 hours to 15 minutes, and introduced a DevOps mindset and a unified QA process.' },
+          { title: 'Greenlight-IT, Owner and Principal Consultant', desc: '2014–present: independent consultant combining Agile/DevOps coaching and training with hands-on work for clients across many sectors.' },
+          { title: 'LeasePlan, QA Manager & Strategy Advisor', desc: '2021–2023: defined the QA strategy for the global NGDA programme covering 30+ entities, and rolled out QA practices across 40 teams working in .NET/Java, SAP, Salesforce and other stacks.' },
+          { title: 'Belastingdienst, Senior Quality and Agile Coach', desc: '2020–2021: helped the Surcharges (Toeslagen) department improve delivery quality and throughput through cross-discipline collaboration, sharper specifications and DevOps awareness.' },
+          { title: 'Transavia, Senior Agile Coach', desc: '2019–2020: supported the shift to a business-oriented IT organisation focused on end-to-end value delivery, coached three DevOps teams and mentored internal Agile Coaches.' },
+          { title: 'Rabobank, Agile/DevOps Coach', desc: '2017–2019: coached cross-disciplinary teams in the Mortgages department and the Service & Management tribe, guiding the move to multidisciplinary business-IT teams.' },
+          { title: 'TMG Media Group, QA Specialist', desc: '2017: improved QA processes and testing standards for the Telegraaf 2.0 website.' },
+          { title: 'ING Nederland, QA/Agile Coach & Trainer', desc: '2015–2017: helped build ING\'s company-wide Reliability Programme, with testing policy, training and e-learning for about 400 DevOps teams.' },
+          { title: 'VNU Media, Agile Testing Consultant', desc: '2014–2015: introduced test and requirements processes in a continuous-deployment environment.' },
+          { title: 'ING Nederland & Rabobank', desc: 'ING Nederland, Agile Test Consultant (2012–2014) and Rabobank Private Banking, Agile Testing and Test Automation Consultant (2011–2012).' },
+          { title: 'Xebia, Senior Test Consultant', desc: '2007–2014: shaped Xebia\'s company-wide Agile test strategy and delivered test leadership, training and automation for clients including ING Private Banking, Rabobank, ProRail, NS and Vergelijk.nl, and helped establish Xebia\'s Test Automation business unit.' },
+          { title: 'Earlier roles', desc: 'Atos Origin (2005–2007), ACI Worldwide (2000–2004) and Chipper (1997–2000), in test consultancy, software engineering and testing.' },
         ] },
       ],
     },

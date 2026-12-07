@@ -15,7 +15,6 @@ const t = ui;
 const p = page === 'contact' ? null : pages[page];
 const title = p ? p.title : t.nav.contact;
 const img = p?.img ? imgs[p.img] : undefined;
-const f = t.form;
 ---
 <Base slug={page} title={title} description={p?.description}>
   {p ? (
@@ -31,8 +30,14 @@ const f = t.form;
       {p.sections.map((s) => (
         <>
           {s.h && <h2>{s.h}</h2>}
-          {s.p?.map((x) => <p>{x}</p>)}
+          {s.p?.map((x) => <p set:html={x}></p>)}
           {s.ul && <ul>{s.ul.map((x) => <li>{x}</li>)}</ul>}
+          {s.items && <div class="experience">{s.items.map((item) => (
+            <div class="experience-item">
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </div>
+          ))}</div>}
         </>
       ))}
       </div>
@@ -47,35 +52,6 @@ const f = t.form;
         {company.person}, {t.contactLabels.founder}<br />
         <a href={`mailto:${company.email}`}>{company.email}</a> · <a href={company.linkedin} rel="noopener">LinkedIn</a>
       </address>
-      <p>{f.intro}</p>
-      <form id="contact" method="post" action="/contact.php">
-        <input type="hidden" name="t" id="t" value="" />
-        <label>{f.name} {f.required}<input name="name" required maxlength="100" autocomplete="name" /></label>
-        <label>{f.email} {f.required}<input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
-        <label>{f.phone}<input name="phone" type="tel" maxlength="40" autocomplete="tel" /></label>
-        <label>{f.subject}<input name="subject" maxlength="150" /></label>
-        <label>{f.message} {f.required}<textarea name="message" required maxlength="5000"></textarea></label>
-        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
-        <button type="submit">{f.send}</button>
-        <p id="status" role="status"></p>
-      </form>
     </div>
-    <script is:inline define:vars={{ ok: f.ok, fail: f.fail, sending: f.sending, send: f.send }}>
-      const form = document.getElementById('contact');
-      const status = document.getElementById('status');
-      const btn = form.querySelector('button');
-      document.getElementById('t').value = Math.floor(Date.now() / 1000);
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        btn.disabled = true; btn.textContent = sending; status.textContent = '';
-        try {
-          const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-          const j = await r.json();
-          if (!r.ok || !j.ok) throw new Error();
-          status.textContent = ok; form.reset();
-        } catch { status.textContent = fail; }
-        btn.disabled = false; btn.textContent = send;
-      });
-    </script>
   )}
 </Base>
