@@ -45,16 +45,22 @@ jobs:
         name: dist
         path: dist/
 
+    - name: Setup SSH key
+      run: |
+        mkdir -p ~/.ssh
+        echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+        chmod 600 ~/.ssh/id_rsa
+        ssh-keyscan -p ${{ secrets.SFTP_PORT || 22 }} ${{ secrets.SFTP_HOST }} >> ~/.ssh/known_hosts 2>/dev/null || true
+
     - name: Deploy via SFTP with SSH Key
       uses: wangyucode/sftp-upload-action@v2.0.2
       with:
         host: ${{ secrets.SFTP_HOST }}
         port: ${{ secrets.SFTP_PORT || 22 }}
         username: ${{ secrets.SFTP_USERNAME }}
-        privateKey: ${{ secrets.SSH_PRIVATE_KEY }}
+        privateKey: ~/.ssh/id_rsa
         localDir: './dist'
         remoteDir: ${{ secrets.SFTP_REMOTE_DIR }}
-        sftpArgs: '-o ConnectTimeout=5'
 
     - name: Deployment notification
       run: echo "✅ Deployment to ${{ secrets.SFTP_HOST }} completed"
