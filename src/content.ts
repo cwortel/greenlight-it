@@ -1,4 +1,4 @@
-export const slugs = ['feedback', 'design', 'teamwork', 'about', 'contact'] as const;
+export const slugs = ['teamwork', 'feedback', 'design', 'about', 'contact'] as const;
 export type Slug = (typeof slugs)[number];
 
 export const company = {
@@ -32,9 +32,9 @@ export const home: { title: string; paras: string[]; cards: { slug: Slug; text: 
       "Any team or organisation can benefit, whether through small steps or radical changes; it is always a good moment to embrace change and improve your process. Through consultancy, coaching, training and audits Greenlight-IT helps identify and realise improvements that bring you one step closer to your goals. We live and breathe change and don't mind getting our hands dirty in the process.",
     ],
     cards: [
-      { slug: 'design', text: 'Effective requirements that drive development and testing.' },
-      { slug: 'feedback', text: 'Test automation that gives continuous, trustworthy feedback.' },
       { slug: 'teamwork', text: 'Multidisciplinary teams that share ownership of quality.' },
+      { slug: 'feedback', text: 'Test automation that gives continuous, trustworthy feedback.' },
+      { slug: 'design', text: 'Effective requirements that drive development and testing.' },
     ],
 };
 
