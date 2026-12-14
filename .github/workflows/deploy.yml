@@ -1,11 +1,17 @@
-name: Build & Deploy
+name: Build & Deploy to GitHub Pages
 
 on:
   push:
     branches: [ main ]
 
-env:
-  DEPLOY_PATH: ./dist
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -26,41 +32,20 @@ jobs:
     - name: Build site
       run: npm run build
 
-    - name: Upload build artifacts
-      uses: actions/upload-artifact@v4
+    - name: Upload artifact
+      uses: actions/upload-pages-artifact@v3
       with:
-        name: dist
-        path: dist/
-        retention-days: 1
+        path: './dist'
 
   deploy:
-    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
+    needs: build
 
     steps:
-    - name: Download build artifacts
-      uses: actions/download-artifact@v4
-      with:
-        name: dist
-        path: dist/
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4
 
-    - name: Setup SSH key
-      run: |
-        mkdir -p ~/.ssh
-        echo "${{ secrets.SSH_PRIVATE_KEY }}" | base64 -d > ~/.ssh/id_rsa
-        chmod 600 ~/.ssh/id_rsa
-        ssh-keyscan -p ${{ secrets.SFTP_PORT || 22 }} ${{ secrets.SFTP_HOST }} >> ~/.ssh/known_hosts 2>/dev/null || true
-
-    - name: Deploy via SFTP with SSH Key
-      uses: wangyucode/sftp-upload-action@v2.0.2
-      with:
-        host: ${{ secrets.SFTP_HOST }}
-        port: ${{ secrets.SFTP_PORT || 22 }}
-        username: ${{ secrets.SFTP_USERNAME }}
-        privateKey: /home/runner/.ssh/id_rsa
-        localDir: './dist'
-        remoteDir: ${{ secrets.SFTP_REMOTE_DIR }}
-
-    - name: Deployment notification
-      run: echo "✅ Deployment to ${{ secrets.SFTP_HOST }} completed"
